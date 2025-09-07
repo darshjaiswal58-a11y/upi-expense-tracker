@@ -1,0 +1,212 @@
+/* frontend/style.css */
+
+/* --- 1. Import Google Font --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+/* --- 2. Define Colors using CSS Variables --- */
+:root {
+    /* Light Mode Colors (Blue-Purple) */
+    --bg-color: #e6e6fa;
+    /* Light lavender background */
+    --card-bg-color: #ffffff;
+    --text-color: #333333;
+    --heading-color: #4a2b6e;
+    /* Darker purple for headings */
+    --border-color: #c0b0d8;
+    /* Soft purple border */
+    --primary-color: #6a5acd;
+    /* Medium blue-purple */
+    --primary-hover-color: #5a4bbf;
+    /* Darker blue-purple for hover */
+    --debit-color: #e74c3c;
+    /* Red for debit remains for contrast */
+    --shadow-color: rgba(0, 0, 0, 0.08);
+    /* Subtle Background Pattern (updated to match new theme) */
+    --bg-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23a78dd0' fill-opacity='0.2'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+body.dark-mode {
+    /* Dark Mode Colors (Blue-Purple) */
+    --bg-color: #2a0a5e;
+    /* Deep dark purple background */
+    --card-bg-color: #3f1e71;
+    /* Slightly lighter card background */
+    --text-color: #f0f0f0;
+    --heading-color: #e0b0ff;
+    /* Lighter purple for headings */
+    --border-color: #5e3a96;
+    --primary-color: #8a6be9;
+    /* Brighter blue-purple for buttons */
+    --primary-hover-color: #9a7dfa;
+    --debit-color: #ff8080;
+    /* Slightly softer red for dark mode debit */
+    --shadow-color: rgba(0, 0, 0, 0.3);
+    --bg-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.08'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* --- 3. General Body & Font Styling --- */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-color);
+    background-image: var(--bg-image);
+    margin: 0;
+    padding: 20px;
+    color: var(--text-color);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.container {
+    max-width: 900px;
+    margin: 20px auto;
+    background-color: var(--card-bg-color);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px var(--shadow-color);
+    border: 1px solid var(--border-color);
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+h1,
+h2 {
+    color: var(--heading-color);
+    text-align: center;
+}
+
+/* --- 4. Button Styling & Hover Effect --- */
+button {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease-out, box-shadow 0.2s ease-out, background-color 0.3s;
+}
+
+button:hover {
+    background-color: var(--primary-hover-color);
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* --- 5. Component Specific Styles --- */
+.dashboard,
+.form-section,
+.list-section {
+    background-color: var(--bg-color);
+    /* Use general background for sections for consistency */
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+.summary-cards {
+    display: flex;
+    justify-content: space-around;
+    gap: 15px;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.card {
+    background-color: var(--card-bg-color);
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    flex-grow: 1;
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+.card h3 {
+    margin-top: 0;
+    font-size: 1em;
+    color: #888;
+}
+
+.card p {
+    margin-bottom: 0;
+    font-size: 1.5em;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.main-content {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.form-section,
+.list-section {
+    flex: 1;
+    min-width: 300px;
+}
+
+.transaction-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 12px;
+    border-bottom: 1px solid var(--border-color);
+    transition: border-color 0.3s;
+}
+
+.transaction-item:first-child {
+    border-top: 1px solid var(--border-color);
+}
+
+.merchant-details {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.merchant {
+    font-weight: 600;
+}
+
+.date {
+    font-size: 0.8em;
+    color: #888;
+}
+
+.amount {
+    color: var(--debit-color);
+    font-weight: 600;
+}
+
+select {
+    padding: 4px;
+    border-radius: 4px;
+    border: 1px solid var(--border-color);
+    background-color: var(--card-bg-color);
+    color: var(--text-color);
+    margin-top: 5px;
+}
+
+/* Theme Switcher Button */
+#theme-switcher {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--border-color);
+    background-color: var(--card-bg-color);
+    color: var(--text-color);
+    font-size: 20px;
+    cursor: pointer;
+    z-index: 1000;
+    display: flex;
+    /* Center the icon */
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 2px 5px var(--shadow-color);
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s, box-shadow 0.3s;
+}

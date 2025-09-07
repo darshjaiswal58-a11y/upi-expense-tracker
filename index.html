@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UPI Expense Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <button id="theme-switcher">🌓</button>
+
+    <div class="container">
+        <h1>UPI Expense Tracker</h1>
+
+        <div class="dashboard">
+            <h2>Dashboard</h2>
+            <div class="summary-cards">
+                <div class="card">
+                    <h3>Total Spent</h3>
+                    <p id="totalSpent">₹0.00</p>
+                </div>
+                <div class="card">
+                    <h3>Transactions</h3>
+                    <p id="transactionCount">0</p>
+                </div>
+                <div class="card">
+                    <h3>Average Spend</h3>
+                    <p id="averageSpend">₹0.00</p>
+                </div>
+            </div>
+            <div style="width: 100%; max-width: 400px; margin: auto;">
+                <canvas id="spendingChart"></canvas>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="form-section">
+                <form id="transactionForm">
+                    <p>Paste your transaction SMS below:</p>
+                    <textarea id="smsInput" rows="4" placeholder="e.g., You have paid ₹150.00 to Zomato..."></textarea>
+                    <button type="submit">Process Transaction</button>
+                </form>
+            </div>
+            <div class="list-section">
+                <h2>Transactions</h2>
+                <div id="transactionList">
+                    <p>No transactions yet.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
